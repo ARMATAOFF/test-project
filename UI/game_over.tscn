@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://bj8epge63d0js"]
+
+[ext_resource type="Script" uid="uid://c5pa0uuhoibrt" path="res://UI/game_over.gd" id="1_jawqf"]
+[ext_resource type="AudioStream" uid="uid://2mpnjncdbkeu" path="res://assets/Used_now/menu_blip.wav" id="2_3y5qq"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dxrkv"]
+bg_color = Color(0.6, 0.6, 0.6, 0.14509805)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.90588236, 0.62352943, 0, 0.6392157)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dakft"]
+bg_color = Color(0.73333335, 0.5019608, 0, 0.3372549)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.90588236, 0.62352943, 0, 0.6392157)
+
+[node name="GameOver" type="CanvasLayer" unique_id=426287946]
+script = ExtResource("1_jawqf")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=451975046]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6039216)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1966915366]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 70
+theme_override_constants/margin_right = 70
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1516792853]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1623909590]
+texture_filter = 3
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 25
+text = "GAME OVER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RESTART" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1737986480]
+texture_filter = 3
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_dxrkv")
+theme_override_styles/hover = SubResource("StyleBoxFlat_dakft")
+text = "RESTART"
+
+[node name="restart_up" type="AudioStreamPlayer" parent="." unique_id=1625703317]
+stream = ExtResource("2_3y5qq")
+volume_db = -20.0
+bus = &"Audio"
+
+[connection signal="button_down" from="MarginContainer/VBoxContainer/RESTART" to="." method="_on_restart_button_down"]
+[connection signal="mouse_entered" from="MarginContainer/VBoxContainer/RESTART" to="." method="_on_restart_mouse_entered"]
+[connection signal="mouse_exited" from="MarginContainer/VBoxContainer/RESTART" to="." method="_on_restart_mouse_exited"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/RESTART" to="." method="_on_button_pressed"]
+[connection signal="toggled" from="MarginContainer/VBoxContainer/RESTART" to="." method="_on_restart_toggled"]

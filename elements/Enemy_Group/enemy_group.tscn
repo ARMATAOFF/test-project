@@ -1,0 +1,43 @@
+[gd_scene load_steps=3 format=3 uid="uid://b7eq166bkxcyf"]
+
+[ext_resource type="Script" uid="uid://dxll07dwwtti2" path="res://elements/Enemy_Group/enemy_group.gd" id="1_l6k3y"]
+[ext_resource type="PackedScene" uid="uid://bt0pgmw1cl47k" path="res://elements/Enemy/enemy.tscn" id="2_wuyrc"]
+
+[node name="Enemy_group" type="Node2D" groups=["enemy_group"]]
+script = ExtResource("1_l6k3y")
+
+[node name="Enemy" parent="." instance=ExtResource("2_wuyrc")]
+position = Vector2(42, 40)
+
+[node name="Enemy2" parent="." instance=ExtResource("2_wuyrc")]
+position = Vector2(84, 40)
+
+[node name="Enemy3" parent="." instance=ExtResource("2_wuyrc")]
+position = Vector2(126, 40)
+
+[node name="Enemy4" parent="." instance=ExtResource("2_wuyrc")]
+position = Vector2(168, 40)
+
+[node name="Enemy5" parent="." instance=ExtResource("2_wuyrc")]
+position = Vector2(210, 40)
+
+[node name="Enemy6" parent="." instance=ExtResource("2_wuyrc")]
+position = Vector2(64, 60)
+
+[node name="Enemy7" parent="." instance=ExtResource("2_wuyrc")]
+position = Vector2(106, 60)
+
+[node name="Enemy8" parent="." instance=ExtResource("2_wuyrc")]
+position = Vector2(148, 60)
+
+[node name="Enemy9" parent="." instance=ExtResource("2_wuyrc")]
+position = Vector2(190, 60)
+
+[node name="BlockTimer" type="Timer" parent="."]
+wait_time = 0.1
+one_shot = true
+
+[node name="ShotTimer" type="Timer" parent="."]
+autostart = true
+
+[connection signal="timeout" from="ShotTimer" to="." method="_on_shot_timer_timeout"]

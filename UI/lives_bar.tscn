@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bjdpvfsv48h87"]
+
+[ext_resource type="Script" uid="uid://bc8rmivqnc6j8" path="res://UI/lives_bar.gd" id="1_tjpsv"]
+
+[node name="LivesBar" type="HBoxContainer"]
+script = ExtResource("1_tjpsv")
