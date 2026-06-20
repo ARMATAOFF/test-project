@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://bptfhessysmd7"]
+
+[ext_resource type="Texture2D" uid="uid://dkibv0xufy84q" path="res://assets/Spaceships/PNG/Spaceships/04/Spaceship_04_ORANGE.png" id="1_wv2oi"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dakft"]
+atlas = ExtResource("1_wv2oi")
+region = Rect2(104, 100, 292, 300)
+
+[node name="LiveRect" type="TextureRect"]
+custom_minimum_size = Vector2(15, 15)
+texture = SubResource("AtlasTexture_dakft")
+expand_mode = 1
+stretch_mode = 5

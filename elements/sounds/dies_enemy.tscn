@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://bbxku21qwpkpc"]
+
+[ext_resource type="AudioStream" uid="uid://qarp2am3o38y" path="res://assets/FreeSFX/GameSFX/Water/Retro Water Drop 01.wav" id="1_o7hsa"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="die_enemy" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("1_o7hsa")
+volume_db = -25.0
+bus = &"Audio"

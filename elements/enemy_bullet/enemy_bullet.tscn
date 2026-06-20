@@ -1,0 +1,158 @@
+[gd_scene load_steps=10 format=3 uid="uid://bd8wdi1qj3i2n"]
+
+[ext_resource type="Script" uid="uid://c5revuf0p6grh" path="res://elements/enemy_bullet/enemy_bullet.gd" id="1_iumo1"]
+[ext_resource type="Texture2D" uid="uid://dmycxk0ldqhe3" path="res://assets/New_All_Fire_Bullet_Pixel_16x16/All_Fire_Bullet_Pixel_16x16_05.png" id="1_vgpue"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vgpue"]
+atlas = ExtResource("1_vgpue")
+region = Rect2(448, 198, 32, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iumo1"]
+atlas = ExtResource("1_vgpue")
+region = Rect2(480, 198, 32, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l0oir"]
+atlas = ExtResource("1_vgpue")
+region = Rect2(512, 198, 32, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4cwpg"]
+atlas = ExtResource("1_vgpue")
+region = Rect2(544, 198, 32, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j3lpn"]
+atlas = ExtResource("1_vgpue")
+region = Rect2(576, 198, 32, 22)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5ygb8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vgpue")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iumo1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l0oir")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4cwpg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j3lpn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4cwpg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l0oir")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4cwpg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j3lpn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4cwpg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l0oir")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4cwpg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j3lpn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4cwpg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l0oir")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4cwpg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j3lpn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4cwpg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l0oir")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4cwpg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j3lpn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4cwpg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l0oir")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4cwpg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j3lpn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4cwpg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l0oir")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4cwpg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j3lpn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4cwpg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l0oir")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4cwpg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j3lpn")
+}],
+"loop": false,
+"name": &"default",
+"speed": 12.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jlda6"]
+radius = 8.0
+height = 26.0
+
+[node name="enemy_bullet" type="CharacterBody2D"]
+top_level = true
+texture_filter = 3
+rotation = 3.1415927
+scale = Vector2(0.3, 0.3)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_iumo1")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+rotation = 4.712389
+sprite_frames = SubResource("SpriteFrames_5ygb8")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -3)
+shape = SubResource("CapsuleShape2D_jlda6")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+rect = Rect2(-8.055649, -16.068735, 15.993456, 26.068735)
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

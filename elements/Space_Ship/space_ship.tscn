@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://eogoh3s6op3o"]
+
+[ext_resource type="Texture2D" uid="uid://dkibv0xufy84q" path="res://assets/Spaceships/PNG/Spaceships/04/Spaceship_04_ORANGE.png" id="1_6glyq"]
+[ext_resource type="Script" uid="uid://dhmnt0tkfmsfl" path="res://elements/Space_Ship/space_ship.gd" id="1_grvxj"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_lbgm8"]
+radius = 146.0
+height = 310.0
+
+[node name="SpaceShip" type="CharacterBody2D" groups=["player"]]
+scale = Vector2(0.1, 0.1)
+collision_layer = 2
+script = ExtResource("1_grvxj")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_6glyq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 4)
+shape = SubResource("CapsuleShape2D_lbgm8")

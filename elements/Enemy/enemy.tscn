@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://bt0pgmw1cl47k"]
+
+[ext_resource type="Script" uid="uid://c2b5a6ocpor32" path="res://elements/Enemy/enemy.gd" id="1_44as7"]
+[ext_resource type="Texture2D" uid="uid://c1n4pp1xe2gov" path="res://assets/Slimes/Slime_Medium_Blue.png" id="2_44as7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_825ja"]
+atlas = ExtResource("2_44as7")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ko1hg"]
+atlas = ExtResource("2_44as7")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_t7mib"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_825ja")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ko1hg")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 2.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_u14jc"]
+radius = 7.0
+height = 14.0
+
+[node name="Enemy" type="CharacterBody2D" unique_id=1791671611 groups=["enemy"]]
+texture_filter = 3
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_44as7")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1622238086]
+texture_filter = 3
+sprite_frames = SubResource("SpriteFrames_t7mib")
+autoplay = "default"
+frame_progress = 0.14390287
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1152246346]
+shape = SubResource("CapsuleShape2D_u14jc")
+
+[node name="RayCastLeft" type="RayCast2D" parent="." unique_id=71667239]
+target_position = Vector2(-10, 0)
+
+[node name="RayCastRight" type="RayCast2D" parent="." unique_id=658585917]
+target_position = Vector2(10, 0)
